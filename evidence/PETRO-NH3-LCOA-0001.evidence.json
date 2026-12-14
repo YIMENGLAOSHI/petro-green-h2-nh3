@@ -1,0 +1,129 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-NH3-LCOA-0001",
+  "title": "绿氨 可复算脚手架 + 独立复算",
+  "subject": "固定种子+文献参数下模型运行并经 Halton 独立复算是否容差内一致",
+  "level": "numerically_reproduced",
+  "levelClaim": {
+    "permits": [
+      "该脚手架真实运行且独立数值法在容差内复现 p50"
+    ],
+    "forbids": [
+      "数值为真实产业值",
+      "参数一手装置",
+      "可推广规模",
+      "外部方已验证"
+    ]
+  },
+  "synthetic": false,
+  "basis": "python 真实执行 tools/lcoa.py 与 tools/repro_independent.py;源码/输出哈希登记;参数取文献区间。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "模型运行并产出分布",
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Halton 独立复算与原 MC p50 一致",
+      "status": "supported",
+      "evidenceRefs": [
+        "RP-1"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "该值代表真实工业数值",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "绿氨",
+    "validWithin": "文献参数+固定种子;简化单段模型",
+    "excluded": [
+      "一手装置数据",
+      "工业规模",
+      "全流程",
+      "外部验证"
+    ]
+  },
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T19:02:24Z",
+    "note": "本地真实执行;同作者第二实现,非外部方"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/lcoa.py",
+    "workingDirectory": "petro-green-h2-nh3",
+    "sourceSha256": "bb1ee7416244a6849a46c816057039e1d541fa1cc6140e554dc1ef4a02399191",
+    "receiptSha256": "80de65df30cc1882320dfd0f7c74f380017da24b08457df393a1bfe2e6bda774",
+    "receiptPayload": {
+      "exitCode": 0,
+      "result": {
+        "p10": 349.33,
+        "p50": 594.452,
+        "p90": 860.862,
+        "mean": 599.499,
+        "unit": "EUR/t NH3",
+        "benchmark": "绿氨 ~$300–700/t(IRENA/行业 2024)"
+      }
+    },
+    "attested": false,
+    "axioms": [],
+    "dependencies": []
+  },
+  "reproduction": {
+    "id": "RP-1",
+    "inputSha256": "546d9f80c2043f62af6e165f439070a7439082a384dd07e965542acc9137658c",
+    "outputSha256": "d50f0d8de5610527bd46c435e0de5ae55bdcff6b3794bd34633a2b2997fe9936",
+    "deterministic": true,
+    "environment": "python 3.14.5, stdlib only",
+    "command": "python tools/repro_independent.py",
+    "tolerance": "p50 相对偏差 ≤ 5%%",
+    "original_p50": 594.452,
+    "independent_p50": 601.314,
+    "rel_dev": 0.0115,
+    "method": "Halton 低差异 vs 伪随机蒙特卡洛"
+  },
+  "sources": [
+    {
+      "label": "绿氨成本",
+      "locator": "https://www.irena.org/publications",
+      "tier": "official_artifact"
+    }
+  ],
+  "limitations": [
+    "简化单段模型,非全流程",
+    "参数为文献区间非一手装置",
+    "独立复算为同作者第二实现(Halton),非外部方",
+    "未迁移 BioSTEAM/PyPSA/Cantera(PyPI 不可达)"
+  ],
+  "counterexamples": [
+    "把 p50 当真实产业值即为越界(SID-F8)"
+  ],
+  "nextAction": "外部独立方(异作者/异环境)复现 → 升 externally_validated",
+  "history": [
+    {
+      "at": "2026-12-14T19:02:24Z",
+      "action": "create",
+      "detail": "模型+独立复算,level=numerically_reproduced"
+    }
+  ],
+  "links": {
+    "upstream": "https://github.com/yimeng2026/petro-registry"
+  },
+  "tags": [
+    "petro",
+    "numerically_reproduced",
+    "petro-green-h2-nh3"
+  ]
+}

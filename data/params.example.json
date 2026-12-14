@@ -1,0 +1,20 @@
+{
+  "_note": "参数区间取自公开文献(见 sources);模型简化,非全流程;结论为量级示意。",
+  "_benchmark": "绿氨 ~$300–700/t(IRENA/行业 2024)",
+  "_ranges": [
+    "elec_price",
+    "h2_kwh_per_t"
+  ],
+  "unit": "EUR/t NH3",
+  "seed": 20261214,
+  "n_monte": 5000,
+  "elec_price": {
+    "min": 20,
+    "max": 80
+  },
+  "h2_kwh_per_t": {
+    "min": 9000,
+    "max": 12000
+  },
+  "fixed_eur_per_t": 80
+}
